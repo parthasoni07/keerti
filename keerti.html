@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Dhanteras Keerti 💛</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap');
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      background: radial-gradient(circle at center, #ffdf87 0%, #b35600 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+      position: relative;
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4em;
+      text-shadow: 0 0 20px #fff, 0 0 40px gold, 0 0 60px orange;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 20px #fff, 0 0 30px gold; }
+      to { text-shadow: 0 0 30px #fff, 0 0 60px gold; }
+    }
+    p {
+      max-width: 600px;
+      font-size: 1.4em;
+      margin-top: 10px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+    .btn {
+      background: linear-gradient(45deg, #ff9900, #ffcc33);
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(255, 215, 0, 1);
+    }
+    .surprise {
+      display: none;
+      font-size: 2em;
+      margin-top: 30px;
+      color: #ffe082;
+      text-shadow: 0 0 15px #ff6f00;
+    }
+    .heart {
+      font-size: 3em;
+      animation: heartbeat 1.5s infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+    .diya {
+      position: absolute;
+      bottom: -100px;
+      width: 80px;
+      animation: floatDiya 15s linear infinite;
+      opacity: 0.9;
+    }
+    @keyframes floatDiya {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-120vh) rotate(360deg); }
+    }
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: gold;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 10px gold, 0 0 20px orange;
+      animation: sparkleFade 1s ease-out forwards;
+    }
+    @keyframes sparkleFade {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2); }
+    }
+    .coin {
+      position: absolute;
+      top: -50px;
+      width: 40px;
+      animation: dropCoin 10s linear infinite;
+    }
+    @keyframes dropCoin {
+      from { transform: translateY(-100px) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+    .music-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,215,0,0.7);
+      padding: 10px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      font-size: 0.9em;
+      box-shadow: 0 0 10px gold;
+    }
+  </style>
+</head>
+<body>
+  <div class="music-toggle" onclick="toggleMusic()">🔇 Music: Off</div>
+  <h1>✨ Happy Dhanteras, Keerti ✨</h1>
+  <p>May your life shine as bright as the diyas tonight.  
+  You are my golden blessing this Dhanteras. 💛</p>
+  <button class="btn" onclick="startSurprise()">💝 Tap for a Surprise</button>
+
+  <div class="surprise" id="surpriseMessage">
+    ❤️ I Love You Forever, My Beautiful Wife ❤️
+    <div class="heart">💖</div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/01/audio_9123b94118.mp3?filename=soft-happy-bgm-140054.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const toggleBtn = document.querySelector('.music-toggle');
+    let musicOn = false;
+
+    function startSurprise() {
+      document.getElementById('surpriseMessage').style.display = 'block';
+      if (!musicOn) {
+        music.play().then(() => {
+          musicOn = true;
+          toggleBtn.innerHTML = '🔊 Music: On';
+        }).catch(err => console.log('Autoplay blocked:', err));
+      }
+    }
+
+    function toggleMusic() {
+      if (musicOn) {
+        music.pause();
+        musicOn = false;
+        toggleBtn.innerHTML = '🔇 Music: Off';
+      } else {
+        music.play();
+        musicOn = true;
+        toggleBtn.innerHTML = '🔊 Music: On';
+      }
+    }
+
+    // Diyas
+    const diyaImg = "https://i.postimg.cc/tJdkcPYM/diya.png";
+    for (let i = 0; i < 5; i++) {
+      const diya = document.createElement('img');
+      diya.src = diyaImg;
+      diya.className = 'diya';
+      diya.style.left = Math.random() * 90 + '%';
+      diya.style.animationDelay = `${Math.random() * 10}s`;
+      document.body.appendChild(diya);
+    }
+
+    // Sparkles
+    document.addEventListener('mousemove', (e) => {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = `${e.pageX}px`;
+      sparkle.style.top = `${e.pageY}px`;
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1000);
+    });
+
+    // Coins
+    const coinImg = "https://i.postimg.cc/x1Xn9zh1/coin.png";
+    for (let i = 0; i < 8; i++) {
+      const coin = document.createElement('img');
+      coin.src = coinImg;
+      coin.className = 'coin';
+      coin.style.left = Math.random() * 100 + '%';
+      coin.style.animationDelay = `${Math.random() * 10}s`;
+      document.body.appendChild(coin);
+    }
+  </script>
+</body>
+</html>
